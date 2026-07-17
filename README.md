@@ -1,5 +1,7 @@
 # spec-to-suite
 
+[![ci](https://github.com/qasimmahmood95/spec-to-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/qasimmahmood95/spec-to-suite/actions/workflows/ci.yml)
+
 Ingest an OpenAPI 3.1 spec, generate a reviewable Playwright API test suite —
 and treat *reviewable* as the load-bearing word.
 
