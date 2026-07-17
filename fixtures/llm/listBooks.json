@@ -1,0 +1,32 @@
+{
+  "operationId": "listBooks",
+  "model": "claude-opus-4-8",
+  "recordedWith": "hand-authored",
+  "recordedAt": "2026-07-17",
+  "proposals": [
+    {
+      "kind": "edge",
+      "slug": "q-case-insensitive-match",
+      "title": "GET /books — search is case-insensitive",
+      "rationale": "The spec describes q as a 'case-insensitive title substring filter'. Searching for 'LEFT' should match the seeded 'The Left Hand of Darkness'. Prose contracts like this are exactly what schemas cannot check.",
+      "request": { "query": { "q": "LEFT" } },
+      "expectStatus": 200
+    },
+    {
+      "kind": "negative",
+      "slug": "limit-negative",
+      "title": "GET /books — negative limit is rejected",
+      "rationale": "limit=-1 violates minimum=1, but negative limits are a classic off-by-sign bug (treated as 'no limit' by careless implementations). Worth asserting explicitly.",
+      "request": { "query": { "limit": -1 } },
+      "expectStatus": 400
+    },
+    {
+      "kind": "edge",
+      "slug": "q-no-matches-empty-array",
+      "title": "GET /books — no matches returns an empty array, not 404",
+      "rationale": "A search with no hits ('zzzzqqqq') must return 200 with [] per REST convention; returning 404 for empty result sets breaks clients. The spec declares only the 200 shape.",
+      "request": { "query": { "q": "zzzzqqqq" } },
+      "expectStatus": 200
+    }
+  ]
+}

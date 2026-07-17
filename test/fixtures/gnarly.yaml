@@ -1,0 +1,84 @@
+# Deliberately awkward fixture: cycles, unions, allOf, nullability,
+# unsupported applicators, non-JSON bodies, optional auth, missing operationId.
+openapi: 3.1.0
+info:
+  title: Gnarly
+  version: 0.0.1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Category:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        children:
+          type: array
+          items: { $ref: '#/components/schemas/Category' }
+    Base:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, format: uuid }
+    Extended:
+      allOf:
+        - $ref: '#/components/schemas/Base'
+        - type: object
+          required: [label]
+          properties:
+            label: { type: string, maxLength: 10 }
+    Pet:
+      oneOf:
+        - $ref: '#/components/schemas/Cat'
+        - $ref: '#/components/schemas/Dog'
+      discriminator:
+        propertyName: kind
+    Cat:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, const: cat }
+        lives: { type: integer, minimum: 0, maximum: 9 }
+    Dog:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, const: dog }
+    Weird:
+      not: { type: string }
+    NullableName:
+      type: [string, 'null']
+      maxLength: 5
+paths:
+  /categories:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Category' }
+  /pets:
+    post:
+      security:
+        - {}
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Pet' }
+      responses:
+        '201': { description: created }
+  /upload:
+    post:
+      operationId: uploadThing
+      requestBody:
+        content:
+          application/xml:
+            schema: { type: string }
+      responses:
+        '200': { description: ok }

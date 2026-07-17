@@ -1,0 +1,48 @@
+{
+  "operationId": "createBook",
+  "model": "claude-opus-4-8",
+  "recordedWith": "hand-authored",
+  "recordedAt": "2026-07-17",
+  "proposals": [
+    {
+      "kind": "edge",
+      "slug": "title-unicode-emoji",
+      "title": "POST /books — title with emoji and non-Latin script is stored intact",
+      "rationale": "The schema only constrains title length, so '📚 Дюна 砂丘' is valid. Verifies the API doesn't mangle multi-byte input and counts length in characters, not bytes.",
+      "request": { "body": { "title": "📚 Дюна 砂丘", "pages": 412 } },
+      "expectStatus": 201
+    },
+    {
+      "kind": "edge",
+      "slug": "title-surrounding-whitespace",
+      "title": "POST /books — title with leading/trailing whitespace",
+      "rationale": "'  Dune  ' satisfies minLength=1. The spec is silent on trimming; whichever way the API behaves, the reviewer should decide if that is the intended contract.",
+      "request": { "body": { "title": "  Dune  ", "pages": 412 } },
+      "expectStatus": 201
+    },
+    {
+      "kind": "negative",
+      "slug": "title-whitespace-only",
+      "title": "POST /books — whitespace-only title is rejected",
+      "rationale": "'   ' passes minLength=1 by the letter of the schema but is almost certainly not a valid title. The spec cannot express 'non-blank' — this probes whether the API validates beyond its schema. Expect 400 from a well-behaved implementation; if it returns 201, that is a real finding.",
+      "request": { "body": { "title": "   ", "pages": 100 } },
+      "expectStatus": 400
+    },
+    {
+      "kind": "negative",
+      "slug": "sql-injection-title-stored-safely",
+      "title": "POST /books — SQL-injection-shaped title is stored as plain data",
+      "rationale": "\"Robert'); DROP TABLE books;--\" is a schema-valid string. A correct API stores it verbatim and returns 201; an error here suggests unsafe string handling.",
+      "request": { "body": { "title": "Robert'); DROP TABLE books;--", "pages": 250 } },
+      "expectStatus": 201
+    },
+    {
+      "kind": "negative",
+      "slug": "pages-numeric-string",
+      "title": "POST /books — pages sent as a numeric string is rejected",
+      "rationale": "JSON \"412\" is a string, not an integer. Coercing it silently would hide client bugs; a strict API returns 400.",
+      "request": { "body": { "title": "Dune", "pages": "412" } },
+      "expectStatus": 400
+    }
+  ]
+}

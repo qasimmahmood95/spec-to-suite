@@ -1,0 +1,24 @@
+{
+  "operationId": "createLoan",
+  "model": "claude-opus-4-8",
+  "recordedWith": "hand-authored",
+  "recordedAt": "2026-07-17",
+  "proposals": [
+    {
+      "kind": "negative",
+      "slug": "unknown-book-id",
+      "title": "POST /loans — loan against a nonexistent book is rejected",
+      "rationale": "A well-formed uuid that matches no book must 404, not create a dangling loan. Referential integrity is invisible to the schema.",
+      "request": { "body": { "bookId": "00000000-0000-4000-8000-000000000000", "memberId": "2f6f4e4a-7c39-4c2b-9d1e-8a5b3c6d0e1f" } },
+      "expectStatus": 404
+    },
+    {
+      "kind": "edge",
+      "slug": "same-book-loaned-twice",
+      "title": "POST /loans — loaning the same book to the same member twice",
+      "rationale": "The spec declares no uniqueness rule, so a second identical loan presumably returns 201. If the business actually wants one-loan-per-copy, this test documents the gap — worth raising with the API owners either way.",
+      "request": { "body": { "bookId": "2f6f4e4a-7c39-4c2b-9d1e-8a5b3c6d0e1f", "memberId": "2f6f4e4a-7c39-4c2b-9d1e-8a5b3c6d0e1f" } },
+      "expectStatus": 201
+    }
+  ]
+}

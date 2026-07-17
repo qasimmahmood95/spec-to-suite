@@ -1,0 +1,46 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  demo-pipeline:
+    # The full pipeline from a clean clone, no API key anywhere:
+    # generate (LLM in replay mode) → run promoted tests → mutation check.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      # Regenerating over the committed reviewed state must be a zero-diff
+      # operation: deterministic output, promoted tests preserved verbatim,
+      # rejected cases suppressed by the decisions ledger.
+      - run: pnpm demo:generate
+      - run: git diff --exit-code -- tests/generated
+
+      # The promoted tests must pass against the unmutated demo API...
+      - run: pnpm demo:test
+
+      # ...and must actually catch injected regressions.
+      - run: pnpm cli mutate -n 11 --seed 42

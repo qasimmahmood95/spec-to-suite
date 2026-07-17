@@ -1,0 +1,84 @@
+# Small, well-behaved fixture: the shapes most real specs are made of.
+openapi: 3.1.0
+info:
+  title: Mini Bookstore
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:4010
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+  schemas:
+    Book:
+      type: object
+      required: [id, title, pages]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        pages: { type: integer, minimum: 1, maximum: 5000 }
+        genre: { type: string, enum: [fiction, nonfiction, poetry] }
+    NewBook:
+      type: object
+      additionalProperties: false
+      required: [title, pages]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        pages: { type: integer, minimum: 1, maximum: 5000 }
+        genre: { type: string, enum: [fiction, nonfiction, poetry] }
+paths:
+  /books:
+    get:
+      operationId: listBooks
+      tags: [books]
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Book' }
+    post:
+      operationId: createBook
+      tags: [books]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewBook' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Book' }
+        '400': { description: Bad Request }
+        '401': { description: Unauthorized }
+  /books/{bookId}:
+    get:
+      operationId: getBook
+      tags: [books]
+      parameters:
+        - name: bookId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Book' }
+        '404': { description: Not Found }

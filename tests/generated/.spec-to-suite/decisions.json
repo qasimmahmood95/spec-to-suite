@@ -1,0 +1,194 @@
+[
+  {
+    "caseId": "listBooks.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "createBook.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "getBook.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "createMember.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "createLoan.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "getHealth.happy-path.default",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:27.869Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "verified against the demo API; response schemas match the spec"
+  },
+  {
+    "caseId": "listBooks.boundary.query-limit-maximum-above",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:41.695Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "boundary is real and the API enforces it with the declared 400"
+  },
+  {
+    "caseId": "createBook.boundary.body-title-maxLength-above",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:41.695Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "boundary is real and the API enforces it with the declared 400"
+  },
+  {
+    "caseId": "createBook.boundary.body-pages-minimum-below",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:41.695Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "boundary is real and the API enforces it with the declared 400"
+  },
+  {
+    "caseId": "createBook.boundary.body-genre-enum-invalid",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:41.695Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "boundary is real and the API enforces it with the declared 400"
+  },
+  {
+    "caseId": "getBook.boundary.path-bookId-format-invalid",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:41.695Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "boundary is real and the API enforces it with the declared 400"
+  },
+  {
+    "caseId": "createBook.authz.anonymous",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "deleteBook.authz.anonymous",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "listMemberLoans.authz.anonymous",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "createMember.authz.anonymous",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "createLoan.authz.anonymous",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "createBook.authz.invalid-bearerAuth",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "listMemberLoans.authz.invalid-apiKeyAuth",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "createLoan.authz.valid-alt-1-apiKeyAuth",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:42.823Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "auth matrix row verified against the demo API"
+  },
+  {
+    "caseId": "listBooks.edge.q-case-insensitive-match",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:59.386Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "LLM proposal verified by hand against the demo API — expectation is correct"
+  },
+  {
+    "caseId": "listBooks.edge.q-no-matches-empty-array",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:59.386Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "LLM proposal verified by hand against the demo API — expectation is correct"
+  },
+  {
+    "caseId": "createBook.negative.pages-numeric-string",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:59.386Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "LLM proposal verified by hand against the demo API — expectation is correct"
+  },
+  {
+    "caseId": "createMember.edge.email-plus-addressing",
+    "action": "promote",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:22:59.386Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "LLM proposal verified by hand against the demo API — expectation is correct"
+  },
+  {
+    "caseId": "createBook.negative.title-whitespace-only",
+    "action": "reject",
+    "reviewer": "Qasim",
+    "at": "2026-07-17T00:23:00.850Z",
+    "specHash": "sha256:391a38dde4d2",
+    "note": "real finding: the demo API accepts whitespace-only titles (the schema cannot express non-blank). Rejected as a test, filed as an API bug — re-propose once the API trims/validates."
+  }
+]

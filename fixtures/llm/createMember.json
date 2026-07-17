@@ -1,0 +1,32 @@
+{
+  "operationId": "createMember",
+  "model": "claude-opus-4-8",
+  "recordedWith": "hand-authored",
+  "recordedAt": "2026-07-17",
+  "proposals": [
+    {
+      "kind": "edge",
+      "slug": "email-plus-addressing",
+      "title": "POST /members — plus-addressed email is accepted",
+      "rationale": "'reader+library@example.com' is a valid RFC 5321 address that naive email regexes often reject. Verifies the format check is not stricter than the standard.",
+      "request": { "body": { "email": "reader+library@example.com", "name": "Plus Reader" } },
+      "expectStatus": 201
+    },
+    {
+      "kind": "negative",
+      "slug": "email-double-at",
+      "title": "POST /members — email with two @ signs is rejected",
+      "rationale": "'a@@example.com' should fail any reasonable email validation; some regexes anchored loosely still pass it.",
+      "request": { "body": { "email": "a@@example.com", "name": "Broken Email" } },
+      "expectStatus": 400
+    },
+    {
+      "kind": "edge",
+      "slug": "name-with-apostrophe-and-hyphen",
+      "title": "POST /members — name with apostrophe and hyphen is stored intact",
+      "rationale": "\"O'Brien-Núñez\" is a real name shape that overzealous sanitizers mangle or reject. Schema-valid; must be accepted verbatim.",
+      "request": { "body": { "email": "obrien@example.com", "name": "O'Brien-Núñez" } },
+      "expectStatus": 201
+    }
+  ]
+}

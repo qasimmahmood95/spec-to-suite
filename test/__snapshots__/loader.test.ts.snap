@@ -1,0 +1,237 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`loadSpec — bookstore-mini > matches the model snapshot 1`] = `
+{
+  "meta": {
+    "sourcePath": "test/fixtures/bookstore-mini.yaml",
+    "specHash": "sha256:d7d146b8d5c1",
+    "title": "Mini Bookstore",
+    "version": "1.0.0",
+  },
+  "operations": [
+    {
+      "anchor": "#/paths/~1books/get",
+      "deprecated": false,
+      "id": "listBooks",
+      "method": "get",
+      "parameters": [
+        {
+          "anchor": "#/paths/~1books/get/parameters/0",
+          "in": "query",
+          "name": "limit",
+          "required": false,
+          "schema": {
+            "anchor": "#/paths/~1books/get/parameters/0/schema",
+            "integer": true,
+            "kind": "number",
+            "maximum": 100,
+            "minimum": 1,
+          },
+        },
+      ],
+      "path": "/books",
+      "responses": [
+        {
+          "anchor": "#/paths/~1books/get/responses/200",
+          "contentType": "application/json",
+          "schema": {
+            "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema",
+            "items": {
+              "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema/items",
+              "kind": "ref",
+              "name": "Book",
+            },
+            "kind": "array",
+          },
+          "status": "200",
+        },
+      ],
+      "security": [],
+      "tags": [
+        "books",
+      ],
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "deprecated": false,
+      "id": "createBook",
+      "method": "post",
+      "parameters": [],
+      "path": "/books",
+      "requestBody": {
+        "anchor": "#/paths/~1books/post/requestBody",
+        "contentType": "application/json",
+        "required": true,
+        "schema": {
+          "anchor": "#/paths/~1books/post/requestBody/content/application~1json/schema",
+          "kind": "ref",
+          "name": "NewBook",
+        },
+      },
+      "responses": [
+        {
+          "anchor": "#/paths/~1books/post/responses/201",
+          "contentType": "application/json",
+          "schema": {
+            "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+            "kind": "ref",
+            "name": "Book",
+          },
+          "status": "201",
+        },
+        {
+          "anchor": "#/paths/~1books/post/responses/400",
+          "status": "400",
+        },
+        {
+          "anchor": "#/paths/~1books/post/responses/401",
+          "status": "401",
+        },
+      ],
+      "security": [
+        {
+          "schemes": [
+            {
+              "scheme": "bearerAuth",
+              "scopes": [],
+            },
+          ],
+        },
+      ],
+      "tags": [
+        "books",
+      ],
+    },
+    {
+      "anchor": "#/paths/~1books~1{bookId}/get",
+      "deprecated": false,
+      "id": "getBook",
+      "method": "get",
+      "parameters": [
+        {
+          "anchor": "#/paths/~1books~1{bookId}/get/parameters/0",
+          "in": "path",
+          "name": "bookId",
+          "required": true,
+          "schema": {
+            "anchor": "#/paths/~1books~1{bookId}/get/parameters/0/schema",
+            "format": "uuid",
+            "kind": "string",
+          },
+        },
+      ],
+      "path": "/books/{bookId}",
+      "responses": [
+        {
+          "anchor": "#/paths/~1books~1{bookId}/get/responses/200",
+          "contentType": "application/json",
+          "schema": {
+            "anchor": "#/paths/~1books~1{bookId}/get/responses/200/content/application~1json/schema",
+            "kind": "ref",
+            "name": "Book",
+          },
+          "status": "200",
+        },
+        {
+          "anchor": "#/paths/~1books~1{bookId}/get/responses/404",
+          "status": "404",
+        },
+      ],
+      "security": [],
+      "tags": [
+        "books",
+      ],
+    },
+  ],
+  "schemas": {
+    "Book": {
+      "additionalProperties": true,
+      "anchor": "#/components/schemas/Book",
+      "kind": "object",
+      "properties": {
+        "genre": {
+          "anchor": "#/components/schemas/Book/properties/genre",
+          "enum": [
+            "fiction",
+            "nonfiction",
+            "poetry",
+          ],
+          "kind": "string",
+        },
+        "id": {
+          "anchor": "#/components/schemas/Book/properties/id",
+          "format": "uuid",
+          "kind": "string",
+        },
+        "pages": {
+          "anchor": "#/components/schemas/Book/properties/pages",
+          "integer": true,
+          "kind": "number",
+          "maximum": 5000,
+          "minimum": 1,
+        },
+        "title": {
+          "anchor": "#/components/schemas/Book/properties/title",
+          "kind": "string",
+          "maxLength": 120,
+          "minLength": 1,
+        },
+      },
+      "required": [
+        "id",
+        "title",
+        "pages",
+      ],
+    },
+    "NewBook": {
+      "additionalProperties": false,
+      "anchor": "#/components/schemas/NewBook",
+      "kind": "object",
+      "properties": {
+        "genre": {
+          "anchor": "#/components/schemas/NewBook/properties/genre",
+          "enum": [
+            "fiction",
+            "nonfiction",
+            "poetry",
+          ],
+          "kind": "string",
+        },
+        "pages": {
+          "anchor": "#/components/schemas/NewBook/properties/pages",
+          "integer": true,
+          "kind": "number",
+          "maximum": 5000,
+          "minimum": 1,
+        },
+        "title": {
+          "anchor": "#/components/schemas/NewBook/properties/title",
+          "kind": "string",
+          "maxLength": 120,
+          "minLength": 1,
+        },
+      },
+      "required": [
+        "title",
+        "pages",
+      ],
+    },
+  },
+  "securitySchemes": {
+    "apiKeyAuth": {
+      "in": "header",
+      "name": "apiKeyAuth",
+      "paramName": "X-Api-Key",
+      "type": "api-key",
+    },
+    "bearerAuth": {
+      "name": "bearerAuth",
+      "type": "http-bearer",
+    },
+  },
+  "servers": [
+    "http://127.0.0.1:4010",
+  ],
+  "warnings": [],
+}
+`;

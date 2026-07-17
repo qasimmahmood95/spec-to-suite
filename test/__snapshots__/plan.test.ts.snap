@@ -1,0 +1,990 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildPlan — bookstore-mini > matches the plan snapshot 1`] = `
+{
+  "cases": [
+    {
+      "anchor": "#/paths/~1books/get",
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema",
+          "items": {
+            "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema/items",
+            "kind": "ref",
+            "name": "Book",
+          },
+          "kind": "array",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "listBooks.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "listBooks",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status and validates the response body against the spec schema.",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "GET /books — happy path",
+    },
+    {
+      "anchor": "#/paths/~1books/get",
+      "constraint": {
+        "anchor": "#/paths/~1books/get/parameters/0/schema",
+        "keyword": "maximum",
+        "value": 100,
+      },
+      "expect": {
+        "notes": [
+          "spec declares no validation-error response for this operation — expecting any 4xx (that silence is itself worth raising with the API owners)",
+        ],
+        "status": {
+          "kind": "client-error",
+        },
+      },
+      "id": "listBooks.boundary.query-limit-maximum-above",
+      "kind": "boundary",
+      "operationId": "listBooks",
+      "rationale": "\`limit\` (query) above maximum=100; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maximum\` at #/paths/~1books/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {
+          "limit": 101,
+        },
+      },
+      "source": "deterministic",
+      "title": "GET /books — \`limit\` (query) above maximum=100 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/get",
+      "constraint": {
+        "anchor": "#/paths/~1books/get/parameters/0/schema",
+        "keyword": "maximum",
+        "value": 100,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema",
+          "items": {
+            "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema/items",
+            "kind": "ref",
+            "name": "Book",
+          },
+          "kind": "array",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "listBooks.boundary.query-limit-maximum-at",
+      "kind": "boundary",
+      "operationId": "listBooks",
+      "rationale": "\`limit\` (query) exactly at maximum=100; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maximum\` at #/paths/~1books/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {
+          "limit": 100,
+        },
+      },
+      "source": "deterministic",
+      "title": "GET /books — \`limit\` (query) exactly at maximum=100 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/get",
+      "constraint": {
+        "anchor": "#/paths/~1books/get/parameters/0/schema",
+        "keyword": "minimum",
+        "value": 1,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema",
+          "items": {
+            "anchor": "#/paths/~1books/get/responses/200/content/application~1json/schema/items",
+            "kind": "ref",
+            "name": "Book",
+          },
+          "kind": "array",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "listBooks.boundary.query-limit-minimum-at",
+      "kind": "boundary",
+      "operationId": "listBooks",
+      "rationale": "\`limit\` (query) exactly at minimum=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minimum\` at #/paths/~1books/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {
+          "limit": 1,
+        },
+      },
+      "source": "deterministic",
+      "title": "GET /books — \`limit\` (query) exactly at minimum=1 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/get",
+      "constraint": {
+        "anchor": "#/paths/~1books/get/parameters/0/schema",
+        "keyword": "minimum",
+        "value": 1,
+      },
+      "expect": {
+        "notes": [
+          "spec declares no validation-error response for this operation — expecting any 4xx (that silence is itself worth raising with the API owners)",
+        ],
+        "status": {
+          "kind": "client-error",
+        },
+      },
+      "id": "listBooks.boundary.query-limit-minimum-below",
+      "kind": "boundary",
+      "operationId": "listBooks",
+      "rationale": "\`limit\` (query) below minimum=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minimum\` at #/paths/~1books/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {
+          "limit": 0,
+        },
+      },
+      "source": "deterministic",
+      "title": "GET /books — \`limit\` (query) below minimum=1 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/get",
+      "constraint": {
+        "anchor": "#/paths/~1books/get/parameters/0/schema",
+        "keyword": "type",
+        "value": "integer",
+      },
+      "expect": {
+        "notes": [
+          "spec declares no validation-error response for this operation — expecting any 4xx (that silence is itself worth raising with the API owners)",
+        ],
+        "status": {
+          "kind": "client-error",
+        },
+      },
+      "id": "listBooks.boundary.query-limit-integer-float",
+      "kind": "boundary",
+      "operationId": "listBooks",
+      "rationale": "\`limit\` (query) sent as a float where an integer is required; every other part of the request is schema-valid, so the outcome isolates this constraint (\`type\` at #/paths/~1books/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {
+          "limit": 1.5,
+        },
+      },
+      "source": "deterministic",
+      "title": "GET /books — \`limit\` (query) sent as a float where an integer is required → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "createBook.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "createBook",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status and validates the response body against the spec schema.",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — happy path",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook",
+        "keyword": "required",
+        "value": "pages",
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-pages-required-omitted",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Required body property \`pages\` omitted; every other part of the request is schema-valid, so the outcome isolates this constraint (\`required\` at #/components/schemas/NewBook).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — required body property \`pages\` omitted → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook",
+        "keyword": "required",
+        "value": "title",
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-title-required-omitted",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Required body property \`title\` omitted; every other part of the request is schema-valid, so the outcome isolates this constraint (\`required\` at #/components/schemas/NewBook).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — required body property \`title\` omitted → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/genre",
+        "keyword": "enum",
+        "value": [
+          "fiction",
+          "nonfiction",
+          "poetry",
+        ],
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-genre-enum-invalid",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`genre\` set to a value outside the declared enum; every other part of the request is schema-valid, so the outcome isolates this constraint (\`enum\` at #/components/schemas/NewBook/properties/genre).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "genre": "not-a-valid-choice",
+          "pages": 1,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`genre\` set to a value outside the declared enum → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/pages",
+        "keyword": "maximum",
+        "value": 5000,
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-pages-maximum-above",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`pages\` above maximum=5000; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maximum\` at #/components/schemas/NewBook/properties/pages).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 5001,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`pages\` above maximum=5000 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/pages",
+        "keyword": "maximum",
+        "value": 5000,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "createBook.boundary.body-pages-maximum-at",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`pages\` exactly at maximum=5000; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maximum\` at #/components/schemas/NewBook/properties/pages).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 5000,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`pages\` exactly at maximum=5000 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/pages",
+        "keyword": "minimum",
+        "value": 1,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "createBook.boundary.body-pages-minimum-at",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`pages\` exactly at minimum=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minimum\` at #/components/schemas/NewBook/properties/pages).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`pages\` exactly at minimum=1 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/pages",
+        "keyword": "minimum",
+        "value": 1,
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-pages-minimum-below",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`pages\` below minimum=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minimum\` at #/components/schemas/NewBook/properties/pages).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 0,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`pages\` below minimum=1 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/title",
+        "keyword": "maxLength",
+        "value": 120,
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-title-maxLength-above",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`title\` one past maxLength=120; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maxLength\` at #/components/schemas/NewBook/properties/title).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`title\` one past maxLength=120 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/title",
+        "keyword": "maxLength",
+        "value": 120,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "createBook.boundary.body-title-maxLength-at",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`title\` exactly at maxLength=120; every other part of the request is schema-valid, so the outcome isolates this constraint (\`maxLength\` at #/components/schemas/NewBook/properties/title).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`title\` exactly at maxLength=120 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/title",
+        "keyword": "minLength",
+        "value": 1,
+      },
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books/post/responses/201/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "createBook.boundary.body-title-minLength-at",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`title\` exactly at minLength=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minLength\` at #/components/schemas/NewBook/properties/title).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "x",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`title\` exactly at minLength=1 → accepted",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/title",
+        "keyword": "minLength",
+        "value": 1,
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-title-minLength-below",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`title\` one below minLength=1; every other part of the request is schema-valid, so the outcome isolates this constraint (\`minLength\` at #/components/schemas/NewBook/properties/title).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`title\` one below minLength=1 → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook/properties/pages",
+        "keyword": "type",
+        "value": "integer",
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-pages-integer-float",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Body property \`pages\` sent as a float where an integer is required; every other part of the request is schema-valid, so the outcome isolates this constraint (\`type\` at #/components/schemas/NewBook/properties/pages).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1.5,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — body property \`pages\` sent as a float where an integer is required → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "constraint": {
+        "anchor": "#/components/schemas/NewBook",
+        "keyword": "additionalProperties",
+        "value": false,
+      },
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 400,
+        },
+      },
+      "id": "createBook.boundary.body-additionalProperties-unknown",
+      "kind": "boundary",
+      "operationId": "createBook",
+      "rationale": "Unknown body property injected (additionalProperties: false); every other part of the request is schema-valid, so the outcome isolates this constraint (\`additionalProperties\` at #/components/schemas/NewBook).",
+      "request": {
+        "auth": [
+          {
+            "credential": "valid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "sample",
+          "unexpectedProperty": "surprise",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — unknown body property injected (additionalProperties: false) → rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 401,
+        },
+      },
+      "id": "createBook.authz.anonymous",
+      "kind": "authz",
+      "operationId": "createBook",
+      "rationale": "The operation declares required security; an otherwise-valid request with no credentials must be rejected.",
+      "request": {
+        "auth": [],
+        "body": {
+          "pages": 1,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — anonymous request is rejected",
+    },
+    {
+      "anchor": "#/paths/~1books/post",
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 401,
+        },
+      },
+      "id": "createBook.authz.invalid-bearerAuth",
+      "kind": "authz",
+      "operationId": "createBook",
+      "rationale": "An otherwise-valid request carrying a syntactically plausible but unaccepted \`bearerAuth\` credential must be rejected.",
+      "request": {
+        "auth": [
+          {
+            "credential": "invalid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "pages": 1,
+          "title": "sample",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /books — tampered bearerAuth credential is rejected",
+    },
+    {
+      "anchor": "#/paths/~1books~1{bookId}/get",
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1books~1{bookId}/get/responses/200/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Book",
+        },
+        "notes": [
+          "path parameters use synthesized exemplar values — the test assumes a matching resource exists; adjust during review",
+        ],
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "getBook.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "getBook",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status and validates the response body against the spec schema.",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {
+          "bookId": "2f6f4e4a-7c39-4c2b-9d1e-8a5b3c6d0e1f",
+        },
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "GET /books/{bookId} — happy path",
+    },
+    {
+      "anchor": "#/paths/~1books~1{bookId}/get",
+      "constraint": {
+        "anchor": "#/paths/~1books~1{bookId}/get/parameters/0/schema",
+        "keyword": "format",
+        "value": "uuid",
+      },
+      "expect": {
+        "notes": [
+          "spec declares no validation-error response for this operation — expecting any 4xx (that silence is itself worth raising with the API owners)",
+        ],
+        "status": {
+          "kind": "client-error",
+        },
+      },
+      "id": "getBook.boundary.path-bookId-format-invalid",
+      "kind": "boundary",
+      "operationId": "getBook",
+      "rationale": "\`bookId\` (path) set to a malformed uuid; every other part of the request is schema-valid, so the outcome isolates this constraint (\`format\` at #/paths/~1books~1{bookId}/get/parameters/0/schema).",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {
+          "bookId": "not-a-uuid",
+        },
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "GET /books/{bookId} — \`bookId\` (path) set to a malformed uuid → rejected",
+    },
+  ],
+  "specHash": "sha256:d7d146b8d5c1",
+  "toolVersion": "test",
+  "warnings": [],
+}
+`;
+
+exports[`buildPlan — gnarly shapes > matches the plan snapshot 1`] = `
+{
+  "cases": [
+    {
+      "anchor": "#/paths/~1categories/get",
+      "expect": {
+        "bodySchema": {
+          "anchor": "#/paths/~1categories/get/responses/200/content/application~1json/schema",
+          "kind": "ref",
+          "name": "Category",
+        },
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "get-categories.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "get-categories",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status and validates the response body against the spec schema.",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "GET /categories — happy path",
+    },
+    {
+      "anchor": "#/paths/~1pets/post",
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "post-pets.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "post-pets",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status.",
+      "request": {
+        "auth": [],
+        "body": {
+          "kind": "cat",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /pets — happy path",
+    },
+    {
+      "anchor": "#/paths/~1pets/post",
+      "expect": {
+        "status": {
+          "kind": "exact",
+          "status": 201,
+        },
+      },
+      "id": "post-pets.authz.anonymous-allowed",
+      "kind": "authz",
+      "operationId": "post-pets",
+      "rationale": "The spec lists an empty security requirement, so an unauthenticated request must succeed.",
+      "request": {
+        "auth": [],
+        "body": {
+          "kind": "cat",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /pets — anonymous access is declared allowed",
+    },
+    {
+      "anchor": "#/paths/~1pets/post",
+      "expect": {
+        "notes": [
+          "spec declares neither 401 nor 403 for this operation; expecting either",
+        ],
+        "status": {
+          "kind": "unauthorized",
+        },
+      },
+      "id": "post-pets.authz.invalid-bearerAuth",
+      "kind": "authz",
+      "operationId": "post-pets",
+      "rationale": "An otherwise-valid request carrying a syntactically plausible but unaccepted \`bearerAuth\` credential must be rejected.",
+      "request": {
+        "auth": [
+          {
+            "credential": "invalid",
+            "scheme": "bearerAuth",
+          },
+        ],
+        "body": {
+          "kind": "cat",
+        },
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /pets — tampered bearerAuth credential is rejected",
+    },
+    {
+      "anchor": "#/paths/~1upload/post",
+      "expect": {
+        "notes": [
+          "request body could not be constructed (non-JSON content type application/xml); sent without a body — fill in during review",
+        ],
+        "status": {
+          "kind": "exact",
+          "status": 200,
+        },
+      },
+      "id": "uploadThing.happy-path.default",
+      "kind": "happy-path",
+      "operationId": "uploadThing",
+      "rationale": "Minimal schema-valid request (required fields only) derived mechanically from the spec. Asserts the declared success status.",
+      "request": {
+        "auth": [],
+        "headers": {},
+        "pathParams": {},
+        "query": {},
+      },
+      "source": "deterministic",
+      "title": "POST /upload — happy path",
+    },
+  ],
+  "specHash": "sha256:522fd71a2391",
+  "toolVersion": "test",
+  "warnings": [
+    {
+      "anchor": "#/components/schemas/Weird",
+      "code": "unsupported-schema",
+      "message": "uses \`not\`, which is outside the modeled subset",
+    },
+    {
+      "anchor": "#/paths/~1upload/post/requestBody/content/application~1xml/schema",
+      "code": "non-json-content",
+      "message": "request body is application/xml; only JSON bodies are generated",
+    },
+    {
+      "anchor": "#/paths/~1pets/post",
+      "code": "other",
+      "message": "post-pets: request body resolves to \`union\`; boundary derivation only walks object bodies",
+    },
+  ],
+}
+`;

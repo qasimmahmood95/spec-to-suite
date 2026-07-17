@@ -1,0 +1,28 @@
+# Review log
+
+Append-only record of review decisions made with `spec-to-suite promote`.
+Machine-readable source of truth: `.spec-to-suite/decisions.json`.
+- 2026-07-17 **promote** `listBooks.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `getBook.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createMember.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createLoan.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `getHealth.happy-path.default` by Qasim — "verified against the demo API; response schemas match the spec" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `listBooks.boundary.query-limit-maximum-above` by Qasim — "boundary is real and the API enforces it with the declared 400" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.boundary.body-title-maxLength-above` by Qasim — "boundary is real and the API enforces it with the declared 400" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.boundary.body-pages-minimum-below` by Qasim — "boundary is real and the API enforces it with the declared 400" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.boundary.body-genre-enum-invalid` by Qasim — "boundary is real and the API enforces it with the declared 400" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `getBook.boundary.path-bookId-format-invalid` by Qasim — "boundary is real and the API enforces it with the declared 400" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.authz.anonymous` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `deleteBook.authz.anonymous` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `listMemberLoans.authz.anonymous` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createMember.authz.anonymous` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createLoan.authz.anonymous` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.authz.invalid-bearerAuth` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `listMemberLoans.authz.invalid-apiKeyAuth` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createLoan.authz.valid-alt-1-apiKeyAuth` by Qasim — "auth matrix row verified against the demo API" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `listBooks.edge.q-case-insensitive-match` by Qasim — "LLM proposal verified by hand against the demo API — expectation is correct" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `listBooks.edge.q-no-matches-empty-array` by Qasim — "LLM proposal verified by hand against the demo API — expectation is correct" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createBook.negative.pages-numeric-string` by Qasim — "LLM proposal verified by hand against the demo API — expectation is correct" (spec sha256:391a38dde4d2)
+- 2026-07-17 **promote** `createMember.edge.email-plus-addressing` by Qasim — "LLM proposal verified by hand against the demo API — expectation is correct" (spec sha256:391a38dde4d2)
+- 2026-07-17 **reject** `createBook.negative.title-whitespace-only` by Qasim — "real finding: the demo API accepts whitespace-only titles (the schema cannot express non-blank). Rejected as a test, filed as an API bug — re-propose once the API trims/validates." (spec sha256:391a38dde4d2)
