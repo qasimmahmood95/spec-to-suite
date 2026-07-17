@@ -200,8 +200,9 @@ generic mutation-testing framework.
 ## Using it against your own spec
 
 The tool has no dependency on the demo — point `generate` at any OpenAPI 3.1
-file. For example, this is how I run it against the spec of VaultChain, a
-separate API project of mine:
+file. For example, this is how I run it against the spec of
+[VaultChain](https://github.com/qasimmahmood95/vaultchain), a separate API
+project of mine:
 
 ```sh
 pnpm cli generate ../vaultchain/openapi/vaultchain.yaml -o tests/generated --llm off
